@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { COURSE_METADATA, HARBOR_STEPS } from '../data/videoCourseData';
+import { HARBOR_STEPS } from '../data/videoCourseData';
 import { CheckCircle2, Building2, FileText, Lock, Database, AlertTriangle } from 'lucide-react';
 
 export const HarborSimulator: React.FC = () => {
@@ -15,7 +15,7 @@ export const HarborSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Intro Card */}
-      <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <Building2 className="w-5 h-5 text-indigo-400" />
@@ -23,9 +23,9 @@ export const HarborSimulator: React.FC = () => {
               Cas d'Application Fil Rouge
             </span>
           </div>
-          <h3 className="text-2xl font-bold">Harbor Analytics : Sauvetage du Contrat en 90 Jours</h3>
+          <h3 className="text-2xl font-bold">Harbor Analytics : Plan de Sauvetage en 90 Jours</h3>
           <p className="text-slate-300 text-sm max-w-2xl leading-relaxed">
-            Revivez pas à pas la méthodologie exacte enseignée dans le cours pour transformer une startup en désordre documentaire en une organisation auditable et conforme.
+            Exécutez pas à pas la séquence méthodologique exacte pour transformer Harbor Analytics en une organisation auditable, conforme HIPAA et prête pour son audit SOC 2 Type II.
           </p>
         </div>
         <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-xs space-y-1.5 shrink-0">

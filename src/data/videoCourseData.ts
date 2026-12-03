@@ -1,10 +1,10 @@
 export interface VisualHighlight {
-  timestamp: string;
+  categoryLabel: string;
   slideTitle: string;
   slideTitleFr: string;
   description: string;
   visualComposition: string;
-  synergyWithVoiceover: string;
+  practicalTakeaway: string;
 }
 
 export interface BilingualQuote {
@@ -15,7 +15,9 @@ export interface BilingualQuote {
 
 export interface ModuleData {
   id: number;
-  timecode: string;
+  stepCode: string;
+  estimatedReading: string;
+  harborMissionPhase: string;
   titleFr: string;
   titleEn: string;
   block: 'Fondations' | 'Le Travail Pratique' | 'La Profession';
@@ -29,9 +31,9 @@ export interface ModuleData {
 }
 
 export const COURSE_METADATA = {
-  title: "De Zéro à Analyste GRC : Masterclass Complète (From Zero to GRC Analyst)",
-  duration: "1 heure 50 minutes (01:50:20)",
-  instructorStyle: "Pédagogique, pragmatique, sans jargon superflu, axé sur la réalité du terrain d'entreprise.",
+  title: "De Zéro à Analyste GRC : Programme Guidé Harbor Analytics",
+  duration: "11 modules progressifs · Parcours guidé en 4 phases",
+  instructorStyle: "Pédagogique, pragmatique, sans jargon superflu, 100% ancré dans la réalité d'entreprise.",
   caseStudy: {
     name: "Harbor Analytics",
     type: "Entreprise SaaS B2B commercialisant un logiciel analytique",
@@ -45,7 +47,9 @@ export const COURSE_METADATA = {
 export const MODULES_DATA: ModuleData[] = [
   {
     id: 1,
-    timecode: "00:00 - 03:37",
+    stepCode: "Étape 01",
+    estimatedReading: "5 min",
+    harborMissionPhase: "Diagnostic d'arrivée chez Harbor",
     titleFr: "Module 1 : Introduction & Cadrage du Métier GRC",
     titleEn: "Orientation & Course Setup",
     block: "Fondations",
@@ -80,20 +84,20 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "00:00 - 00:29",
+        categoryLabel: "Briefing Initial Harbor",
         slideTitle: "The Example Company & The Blocker",
         slideTitleFr: "L'Entreprise Témoin et l'Obstacle Commercial Bloquant",
-        description: "Apparition progressive de 4 badges d'information (80 collaborateurs, 12 ingénieurs, Tout sur AWS, 2 clients dans la santé avec surbrillance dorée). Transition vers le titre alarmant : « L'Obstacle : leur plus gros contrat est en attente, non signé ».",
-        visualComposition: "Typographie épurée, fond crème, contrastes bleu marine et rouge d'alerte pour les 3 lacunes majeures (Aucune politique écrite, Aucun registre des risques, Personne ne sait exactement où sont les données).",
-        synergyWithVoiceover: "La slide matérialise l'état d'urgence : la mise en avant dorée des 2 clients santé annonce un piège réglementaire HIPAA qui ne sera révélé que plus tard."
+        description: "Synthèse des 4 paramètres de départ d'Harbor Analytics (80 collaborateurs, 12 ingénieurs, Tout sur AWS, 2 clients dans la santé) face au blocage du plus gros contrat client.",
+        visualComposition: "Carte d'identité opérationnelle mettant en relief les 3 lacunes majeures (Aucune politique écrite, Aucun registre des risques, Aucune cartographie des données).",
+        practicalTakeaway: "La mise en avant des 2 clients du secteur médical révèle d'emblée un enjeu réglementaire HIPAA critique pour la suite du cas."
       },
       {
-        timestamp: "01:18 - 02:35",
+        categoryLabel: "Profils & Compétences",
         slideTitle: "Who this course is for & No coding",
         slideTitleFr: "Profils Cibles & L'Absence de Programmation",
-        description: "Affichage de 4 colonnes thématiques représentant les profils cibles (Reconversion professionnelle, Déjà en informatique, Sécurité technique, Étudiants). Transition vers l'affirmation centrale : « Il n'y a pas de programmation en GRC ».",
-        visualComposition: "Cartes colorées (bleu, vert, violet, jaune), typographie imposante sur fond contrasté pour démystifier la barrière technique.",
-        synergyWithVoiceover: "Renforce visuellement le sentiment de légitimité pour les apprenants non-développeurs."
+        description: "Répartition en 4 profils types (Reconversion professionnelle, Profils IT, Sécurité technique, Étudiants) autour d'un principe central : « Il n'y a pas de programmation en GRC ».",
+        visualComposition: "Grille de compétences démontrant que la clarté rédactionnelle et la rigueur priment sur le code.",
+        practicalTakeaway: "Confirme la légitimité des profils non-développeurs dès le premier jour de prise de poste chez Harbor."
       }
     ],
     harborContext: "Harbor Analytics a grossi trop vite sans documenter : zéro politique formelle, zéro registre des risques, et une cartographie des données inexistante.",
@@ -104,7 +108,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 2,
-    timecode: "03:38 - 14:00",
+    stepCode: "Étape 02",
+    estimatedReading: "8 min",
+    harborMissionPhase: "Clarifier qui décide chez Harbor",
     titleFr: "Module 2 : Qu'est-ce que le GRC ? Gouvernance, Risque et Conformité",
     titleEn: "What GRC Is",
     block: "Fondations",
@@ -153,28 +159,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "04:15 - 04:47",
+        categoryLabel: "Autorité & Gouvernance",
         slideTitle: "Questions with no technical answer",
         slideTitleFr: "Les Questions sans Réponse Technique",
-        description: "4 cartes présentant des dilemmes d'organisation : Autorité (qui approuve une dérogation ?), Propriété (qui possède les données clients ?), Litige (qui arbitre en cas de désaccord ?), Supervision (comment la direction sait-elle si la sécurité est effective ?).",
-        visualComposition: "Blocs d'autorité en couleurs distinctes soulignant l'absence de réponse technique ou logicielle à ces questions de gouvernance.",
-        synergyWithVoiceover: "Démontre que la sécurité informatique est d'abord un problème de responsabilités humaines et managériales avant d'être une affaire de logiciel."
+        description: "4 dilemmes d'organisation : Autorité (qui approuve une dérogation ?), Propriété (qui possède les données clients ?), Litige (qui arbitre en cas de désaccord ?), Supervision (comment la direction sait-elle si la sécurité est effective ?).",
+        visualComposition: "Matrice de responsabilité soulignant l'absence de réponse logicielle à ces questions de gouvernance.",
+        practicalTakeaway: "Montre que chez Harbor, sécuriser AWS commence par désigner des propriétaires métier responsables avant d'installer un outil."
       },
       {
-        timestamp: "10:45 - 11:35",
+        categoryLabel: "Triptyque GRC",
         slideTitle: "Customer data must be encrypted at rest",
         slideTitleFr: "Les Données Clients Doivent Être Chiffrées au Repos",
-        description: "Triptyque interactif montrant l'application d'une seule exigence : 1) Gouvernance (l'inscrit dans la politique), 2) Risque (justifie l'impact d'une fuite), 3) Conformité (fournit l'export de configuration AWS chiffré).",
-        visualComposition: "Trois volets coordonnés qui fusionnent en une seule bannière : « Une seule exigence, trois fonctions, une seule mesure de contrôle ».",
-        synergyWithVoiceover: "Explication limpide de la raison pour laquelle ces 3 métiers sont confiés à la même personne dans les structures agiles."
+        description: "Déclinaison d'une seule exigence sur les 3 volets : 1) Gouvernance (l'inscrit dans la politique), 2) Risque (évalue l'impact d'une fuite), 3) Conformité (fournit l'export de configuration AWS chiffré).",
+        visualComposition: "Schéma en trois volets convergents : « Une seule exigence, trois fonctions, une seule mesure de contrôle ».",
+        practicalTakeaway: "Explique concrètement comment l'analyste GRC d'Harbor porte les trois casquettes sur un même sujet."
       },
       {
-        timestamp: "13:15 - 13:38",
+        categoryLabel: "Modèle 3LoD",
         slideTitle: "The Three Lines of Defense",
         slideTitleFr: "Le Modèle des Trois Lignes de Défense (3LoD)",
-        description: "Schéma étagé des 3 lignes : 1ère Ligne (Les équipes métier opérationnelles), 2ème Ligne (Risque et conformité - GRC), 3ème Ligne (Audit interne - assurance indépendante pour le conseil).",
-        visualComposition: "Disposition hiérarchique verticale claire montrant l'étanchéité indispensable entre la 2ème et 3ème ligne.",
-        synergyWithVoiceover: "Prépare l'apprenant aux questions récurrentes d'entretien d'embauche sur la structure organisationnelle de l'entreprise."
+        description: "Schéma étagé des 3 lignes : 1ère Ligne (Les équipes métier et ingénieurs), 2ème Ligne (Risque et conformité - GRC), 3ème Ligne (Audit interne indépendant rendant compte au conseil).",
+        visualComposition: "Architecture hiérarchique verticale illustrant la séparation indispensable entre la 2ème et la 3ème ligne.",
+        practicalTakeaway: "Positionne clairement l'analyste GRC d'Harbor en 2ème ligne : vous accompagnez les 12 ingénieurs sans coder à leur place."
       }
     ],
     harborContext: "Chez Harbor, le reporting de sécurité n'a jamais figuré à l'ordre du jour du comité de direction. Personne n'a été nommé propriétaire officiel de la base de données clients.",
@@ -185,7 +191,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 3,
-    timecode: "14:00 - 26:38",
+    stepCode: "Étape 03",
+    estimatedReading: "10 min",
+    harborMissionPhase: "Cadrer SOC 2 Type II & HIPAA pour Harbor",
     titleFr: "Module 3 : Le Panorama des Référentiels Normatifs et Légaux",
     titleEn: "The Framework Landscape",
     block: "Fondations",
@@ -236,28 +244,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "15:10 - 15:35",
+        categoryLabel: "Cartographie Normative",
         slideTitle: "Frameworks Overlap & Translation",
         slideTitleFr: "Chevauchement des Référentiels et Exercice de Traduction",
-        description: "Nuage de bulles représentant les contrôles transversaux (Contrôle d'accès, Chiffrement, Journalisation, Gestion des vulnérabilités...) montrant que chaque framework utilise simplement un vocabulaire différent pour désigner la même exigence.",
-        visualComposition: "Animation de regroupement des pastilles de contrôles vers le centre, illustrant le concept d'exercice de traduction.",
-        synergyWithVoiceover: "Désamorce l'angoisse du candidat junior face au labyrinthe d'acronymes de la cybersécurité."
+        description: "Regroupement des contrôles transversaux (Contrôle d'accès, Chiffrement, Journalisation, Gestion des vulnérabilités) montrant que chaque référentiel exprime les mêmes fondamentaux sous un vocabulaire différent.",
+        visualComposition: "Schéma de convergence montrant le tronc commun de 80% entre SOC 2, ISO 27001, NIST CSF et HIPAA.",
+        practicalTakeaway: "Permet à Harbor de bâtir un socle unique de contrôles répondant à la fois au prospect SOC 2 et aux obligations HIPAA."
       },
       {
-        timestamp: "17:45 - 18:18",
+        categoryLabel: "Chronologie SOC 2",
         slideTitle: "Type I vs Type II & The Observation Period",
         slideTitleFr: "SOC 2 Type I vs Type II et la Période d'Observation",
-        description: "Comparaison graphique entre la photo ponctuelle à date fixe (Type I) et la frise chronologique avec barre d'accumulation continue de preuves (Type II, 3 à 12 mois).",
-        visualComposition: "Ligne temporelle avec avertissement encadré : « Il n'existe aucun raccourci temporel rétroactif ».",
-        synergyWithVoiceover: "Explique visuellement pourquoi le contrat commercial d'Harbor Analytics ne peut pas être débloqué en 2 semaines."
+        description: "Comparaison entre l'attestation ponctuelle à date fixe (Type I) et la frise chronologique d'accumulation continue de preuves (Type II sur 3 à 12 mois).",
+        visualComposition: "Frise de progression incluant la règle incontournable : « Aucun raccourci temporel rétroactif possible ».",
+        practicalTakeaway: "Explique pourquoi le contrat d'Harbor exige de lancer l'horloge d'observation de 3 mois au plus vite."
       },
       {
-        timestamp: "20:09 - 20:31",
+        categoryLabel: "NIST CSF 2.0",
         slideTitle: "NIST CSF 2.0: Six Functions",
         slideTitleFr: "NIST CSF 2.0 : Les Six Fonctions Fondamentales",
-        description: "Les 6 fonctions du NIST CSF 2.0 affichées en boutons interactifs avec 'Govern' mis en avant en jaune.",
-        visualComposition: "Mise en page épurée mettant l'accent sur l'ajout majeur de la gouvernance en 2024.",
-        synergyWithVoiceover: "Souligne que l'échec des politiques de sécurité est presque toujours organisationnel et managérial."
+        description: "Les 6 fonctions structurantes du NIST CSF 2.0 : Govern (Gouverner, pivot ajouté en 2024), Identify, Protect, Detect, Respond et Recover.",
+        visualComposition: "Architecture en 6 piliers plaçant la gouvernance comme clé de voûte de l'ensemble du programme.",
+        practicalTakeaway: "Sert de boussole pour structurer le programme d'Harbor sans omettre le pilotage par la direction."
       }
     ],
     harborContext: "Harbor doit obtenir un SOC 2 Type II avec une période d'observation de minimum 3 mois. De plus, hébergeant des données de santé de 2 clients, Harbor est qualifié de 'Business Associate' sous HIPAA et doit signer des BAA.",
@@ -268,7 +276,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 4,
-    timecode: "26:39 - 37:04",
+    stepCode: "Étape 04",
+    estimatedReading: "9 min",
+    harborMissionPhase: "Jours 1–15 · Cartographier les données AWS d'Harbor",
     titleFr: "Module 4 : Inventaire des Actifs, Classification et Modélisation des Menaces",
     titleEn: "Assets, Classification and Threats",
     block: "Le Travail Pratique",
@@ -324,28 +334,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "27:45 - 28:15",
+        categoryLabel: "Méthode Data-First",
         slideTitle: "Which end do you start from?",
         slideTitleFr: "Par Quel Bout Commencer l'Inventaire ?",
-        description: "Contraste visuel rouge contre vert : « L'Instinct : Commencer par lister les serveurs (des centaines de lignes, zéro priorité) » vs « La Bonne Méthode : Partir de la donnée (une liste courte qui compte réellement) ».",
-        visualComposition: "Boîtes comparatives illustrant le piège de l'inventaire matériel.",
-        synergyWithVoiceover: "Établit le principe fondamental d'efficience en GRC."
+        description: "Opposition entre l'approche technique pure (lister des centaines de serveurs sans priorité) et l'approche orientée données (localiser les données clients critiques puis remonter aux systèmes qui les hébergent).",
+        visualComposition: "Comparatif en deux colonnes illustrant le gain d'efficacité immédiat de la démarche Data-First.",
+        practicalTakeaway: "Permet à Harbor d'isoler immédiatement le cluster PostgreSQL hébergeant les données des 2 clients médicaux."
       },
       {
-        timestamp: "29:08 - 29:32",
+        categoryLabel: "Gabarit Opérationnel",
         slideTitle: "One row per system, nine columns",
         slideTitleFr: "Une Ligne par Système, Neuf Colonnes Indispensables",
-        description: "Présentation interactive des 9 colonnes d'un inventaire d'actifs GRC professionnel (Identifiant, Système, Emplacement d'exécution, Données hébergées, Classe de sensibilité, Propriétaire du système, Propriétaire des données, Dans le périmètre audit, Date de dernière vérification).",
-        visualComposition: "Animation de construction progressive colonne par colonne avec mise en valeur dorée de 'Dernière vérification'.",
-        synergyWithVoiceover: "Fournit le gabarit exact directement réutilisable en situation professionnelle."
+        description: "Structure complète d'un inventaire GRC : Identifiant, Système, Emplacement, Données hébergées, Sensibilité, System Owner, Data Owner, Périmètre d'audit, Date de dernière vérification.",
+        visualComposition: "Grille tabulaire en 9 champs avec focus sur la colonne « Date de dernière vérification ».",
+        practicalTakeaway: "Modèle prêt à l'emploi pour le registre d'actifs d'Harbor Analytics afin d'éviter l'obsolescence documentaire."
       },
       {
-        timestamp: "31:54 - 32:26",
+        categoryLabel: "Classification",
         slideTitle: "The Four Classification Levels",
         slideTitleFr: "Les Quatre Niveaux de Sensibilité des Données",
-        description: "4 cartes d'escalade de sensibilité : Public (vert clair), Interne (bleu), Confidentiel (jaune), Restreint (rouge).",
-        visualComposition: "Échelle de criticité progressive menant vers l'explication des règles de manipulation.",
-        synergyWithVoiceover: "Illustre que la majorité des données vivent au milieu, mais que les règles de l'audit s'appliquent sur le rouge."
+        description: "Échelle de sensibilité en 4 paliers : Public, Interne, Confidentiel et Restreint, associée aux règles concrètes de stockage, chiffrement et transfert.",
+        visualComposition: "Échelle progressive à 4 niveaux distinguant le niveau critique « Restreint ».",
+        practicalTakeaway: "Les données de santé (ePHI) des 2 clients d'Harbor basculent en niveau « Restreint », déclenchant le chiffrement et l'isolation."
       }
     ],
     harborContext: "Chez Harbor, les données de santé des 2 clients représentent la catégorie 'Restreinte'. Elles ne sont stockées que dans une base AWS isolée : c'est uniquement cette base et ses accès qui sont dans le périmètre prioritaire du SOC 2.",
@@ -356,7 +366,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 5,
-    timecode: "37:05 - 49:06",
+    stepCode: "Étape 05",
+    estimatedReading: "10 min",
+    harborMissionPhase: "Jours 31–45 · Bâtir le registre des risques Harbor",
     titleFr: "Module 5 : La Gestion des Risques & Le Registre en 4 Composantes",
     titleEn: "Risk Management",
     block: "Le Travail Pratique",
@@ -413,28 +425,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "38:15 - 38:59",
+        categoryLabel: "Rédaction de Risque",
         slideTitle: "Three things that are not risks",
         slideTitleFr: "Trois Choses qui ne Sont Pas des Risques",
-        description: "Démonstration par l'absurde avec 3 panneaux d'erreur rouges : 'Hameçonnage (Phishing)' (menace), 'Absence de MFA sur la console admin' (manque de contrôle), 'Vieux serveurs' (condition inerte). Puis formulation complète en une phrase canonique en 4 composantes.",
-        visualComposition: "Cartes d'erreurs barrées en rouge suivies de la syntaxe idéale en 4 blocs colorés.",
-        synergyWithVoiceover: "Enseigne à l'analyste la compétence rédactionnelle la plus valorisée de toute sa carrière."
+        description: "Distinction claire entre trois faux-amis fréquents ('Hameçonnage' = menace, 'Absence de MFA' = vulnérabilité, 'Vieux serveurs' = condition) et la phrase complète en 4 composantes.",
+        visualComposition: "Comparatif structuré entre formulations incomplètes et syntaxe canonique en 4 blocs.",
+        practicalTakeaway: "Compétence rédactionnelle indispensable pour formuler les 18 scénarios du registre d'Harbor Analytics."
       },
       {
-        timestamp: "41:10 - 41:29",
+        categoryLabel: "Cotation 5x5",
         slideTitle: "The 5x5 Risk Matrix & Scoring",
         slideTitleFr: "La Matrice de Risque 5x5 et la Cotation",
-        description: "Matrice quadrillée colorée (vert, jaune, orange, rouge) avec axes Vraisemblance (Likelihood) et Gravité (Impact).",
-        visualComposition: "Graphique interactif illustrant la répartition des seuils de risque (Faible, Moyen, Élevé, Critique).",
-        synergyWithVoiceover: "Démontre que les chiffres servent uniquement à classer les priorités pour allouer le budget de remédiation."
+        description: "Grille d'arbitrage croisant Vraisemblance (1 à 5) et Gravité métier (1 à 5), répartie en 4 niveaux de criticité (Faible, Moyen, Élevé, Critique).",
+        visualComposition: "Matrice graduée servant à hiérarchiser les investissements de sécurité par criticité.",
+        practicalTakeaway: "Permet de prouver au CEO d'Harbor pourquoi le MFA sur AWS (score 20/25) passe avant tout le reste."
       },
       {
-        timestamp: "44:46 - 45:15",
+        categoryLabel: "Décision Métier",
         slideTitle: "You do not decide the treatment",
         slideTitleFr: "Vous ne Décidez Pas du Traitement du Risque",
-        description: "Schéma séquentiel du rôle : 1) Analyse (par vous), 2) Options & coûts (par vous), 3) Recommandation (par vous), 4) DÉCISION FINALE (par le propriétaire métier / Risk Owner).",
-        visualComposition: "Flèches d'acheminement avec changement de couleur et d'acteur sur la dernière étape décisive.",
-        synergyWithVoiceover: "Protège l'analyste de l'erreur classique consistant à s'improviser décideur à la place des directeurs opérationnels."
+        description: "Chaîne décisionnelle en 4 étapes : 1) Analyse (Analyste GRC), 2) Options & coûts (Analyste GRC), 3) Recommandation (Analyste GRC), 4) Décision finale (Risk Owner / Direction).",
+        visualComposition: "Flux d'escalade marquant le passage de relais entre l'analyse technique et la décision managériale.",
+        practicalTakeaway: "Protège l'analyste d'Harbor en confiant la signature formelle des risques au VP Engineering et au CEO."
       }
     ],
     harborContext: "Scénario concret chez Harbor : Un attaquant vole les identifiants d'un ingénieur par hameçonnage, accède à la console AWS car le MFA n'y est pas obligatoire, pénètre la base de données et expose les dossiers médicaux, déclenchant l'obligation légale de notification publique sous HIPAA.",
@@ -445,11 +457,13 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 6,
-    timecode: "49:07 - 65:25",
+    stepCode: "Étape 06",
+    estimatedReading: "12 min",
+    harborMissionPhase: "Jours 46–60 · Rédiger les 7 politiques d'Harbor",
     titleFr: "Module 6 : Contrôles, Politiques, Preuves et Sensibilisation",
     titleEn: "Controls, Policies, Evidence, Awareness",
     block: "Le Travail Pratique",
-    pitchSummary: "Le module le plus dense du cours : comment une décision de traitement se transforme en mesure de contrôle, en politique écrite, en preuve auditable et en programme de sensibilisation humaine.",
+    pitchSummary: "Le cœur opérationnel du programme : comment une décision de traitement se transforme en mesure de contrôle, en politique écrite, en preuve auditable et en programme de sensibilisation humaine.",
     keyArguments: [
       "Une décision de traitement engendre 4 éléments interconnectés : 1) Un Contrôle, 2) Une Politique qui l'exige, 3) Une Preuve qui atteste de son fonctionnement, 4) Une Sensibilisation pour les humains.",
       "Typologie des contrôles : Préventifs (bloquent avant), Détectifs (alertent pendant/après), Correctifs (réparent). Techniques (automatisés, chers à concevoir mais fiables) vs Administratifs (processus humains, pas chers à rédiger mais coûteux et instables à maintenir dans la durée).",
@@ -501,28 +515,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "51:14 - 51:36",
+        categoryLabel: "Économie des Contrôles",
         slideTitle: "Cheap to write, expensive to sustain",
         slideTitleFr: "Peu Coûteux à Rédiger, Ruineux à Maintenir",
-        description: "Comparatif financier et temporel entre une politique administrative humaine (rédaction en 1 après-midi mais coût récurrent de gestion pour toujours) et un contrôle technique automatisé (effort de configuration au début, puis autonomie totale).",
-        visualComposition: "Graphique d'effort temporel inversé entre contrôle administratif et contrôle technique.",
-        synergyWithVoiceover: "Incite à privilégier l'automatisation technique dès que possible."
+        description: "Comparatif de charge dans le temps entre un contrôle administratif humain (rédigé vite mais coûteux à vérifier manuellement chaque trimestre) et un contrôle technique automatisé.",
+        visualComposition: "Courbe comparative mettant en évidence le coût caché des procédures purement humaines.",
+        practicalTakeaway: "Incite l'équipe d'Harbor à automatiser la révocation des comptes via SCIM plutôt que d'envoyer des rappels manuels."
       },
       {
-        timestamp: "53:14 - 53:48",
+        categoryLabel: "Pyramide Documentaire",
         slideTitle: "One requirement, down the three layers",
         slideTitleFr: "Une Exigence à Travers les Trois Couches Documentaires",
-        description: "Schéma d'entonnoir décomposant l'exigence du MFA : 1) Politique (« Tout accès requiert un MFA »), 2) Standard (méthodes acceptées, gestion des exceptions), 3) Procédure (guide pas-à-pas écran par écran pour configurer le MFA sur AWS).",
-        visualComposition: "Piliers superposés avec étiquettes claires sur les responsabilités de rédaction.",
-        synergyWithVoiceover: "Clarifie qui écrit quoi au sein de l'organisation."
+        description: "Décomposition de l'exigence MFA en 3 couches : 1) Politique (« Tout accès requiert un MFA »), 2) Standard (méthodes autorisées et exceptions), 3) Procédure (guide pas-à-pas AWS).",
+        visualComposition: "Pyramide à 3 niveaux séparant les responsabilités entre direction, GRC et ingénieurs.",
+        practicalTakeaway: "Évite de rédiger des politiques d'Harbor de 40 pages impossibles à maintenir à jour."
       },
       {
-        timestamp: "57:26 - 57:42",
+        categoryLabel: "Control Mapping",
         slideTitle: "Control Mapping Table",
         slideTitleFr: "Tableau de Cartographie Croisée des Contrôles",
-        description: "Tableau matriciel montrant une ligne 'Revue trimestrielle des accès' et 3 colonnes correspondant à SOC 2, HIPAA et NIST CSF, prouvant qu'une seule collecte de preuve sert pour 3 audits.",
-        visualComposition: "Tableau de mapping multicolore dynamique.",
-        synergyWithVoiceover: "Démontre concrètement comment économiser des centaines d'heures aux ingénieurs."
+        description: "Matrice montrant comment une seule mesure ('Revue trimestrielle des accès') répond simultanément aux critères SOC 2 CC6.1, HIPAA §164.308 et NIST CSF PR.AC-01.",
+        visualComposition: "Tableau de correspondance multi-référentiels évitant la duplication des collectes de preuves.",
+        practicalTakeaway: "Réduit drastiquement la charge de sollicitation sur les 12 ingénieurs d'Harbor."
       }
     ],
     harborContext: "Harbor n'a besoin que de 7 politiques fondamentales pour son premier audit (Sécurité de l'information, Contrôle d'accès, Classification des données, Réponse à incident, Utilisation acceptable, Gestion des fournisseurs, Gestion des changements).",
@@ -533,7 +547,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 7,
-    timecode: "65:26 - 77:26",
+    stepCode: "Étape 07",
+    estimatedReading: "9 min",
+    harborMissionPhase: "Jours 61–90 · Lancer l'horloge d'audit SOC 2 Type II",
     titleFr: "Module 7 : Le Cycle de Vie de l'Audit & Les Constats de Non-Conformité",
     titleEn: "The Audit Lifecycle",
     block: "Le Travail Pratique",
@@ -542,7 +558,7 @@ export const MODULES_DATA: ModuleData[] = [
       "Définition légale de l'audit : un examen INDÉPENDANT vérifiant si les contrôles sont conçus de façon appropriée et opèrent tels que décrits.",
       "L'auditeur ne peut pas être la personne qui a construit ou opère le contrôle (d'où la séparation stricte de l'audit interne).",
       "L'auditeur ne juge pas si vos contrôles sont parfaits dans l'absolu, mais si ce qui est écrit correspond fidèlement à la réalité du terrain.",
-      "Les 4 techniques de test de l'auditeur (du plus faible au plus fort) : 1) Enquête / Entretien oral (le plus faible), 2) Observation, 3) Inspection de documents/exports, 4) Ré-exécution indépendante (Re-performance).",
+      "Les 4 techniques de test de l'auditeur (du plus faible au plus fort) : 1) Enquête / Entretien (le plus faible), 2) Observation, 3) Inspection de documents/exports, 4) Ré-exécution indépendante (Re-performance).",
       "Une entreprise modeste avec peu de contrôles décrits exactement réussira son audit bien plus facilement qu'une entreprise aux politiques ambitieuses mais non appliquées.",
       "Une entreprise peut passer un audit avec succès tout en étant vulnérable (insecure) : à cause du périmètre restreint (scoping), de l'échantillonnage (sampling) et du respect formel des critères.",
       "Distinction entre écart de conception (Design gap = contrôle mal pensé à réécrire) et écart opérationnel (Operating gap = contrôle correct mais oublié en pratique)."
@@ -583,28 +599,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "67:02 - 67:14",
+        categoryLabel: "Réalisme d'Audit",
         slideTitle: "Which company has the cleaner audit?",
         slideTitleFr: "Quelle Entreprise Réussit le Meilleur Audit ?",
-        description: "Comparatif en vert et rouge : à gauche, 'Modeste et fidèle : moins de contrôles, décrits avec exactitude' (vert). À droite, 'Ambitieuse et non appliquée : politiques impressionnantes, jamais pratiquées' (rouge).",
-        visualComposition: "Dichotomie graphique percutante démontrant que l'excès de promesses est la cause numéro 1 d'échec.",
-        synergyWithVoiceover: "Conseil capital pour les jeunes analystes qui rédigent des politiques irréalistes."
+        description: "Comparatif entre une entreprise modeste aux contrôles tenus avec exactitude et une entreprise aux politiques ambitieuses mais inappliquées dans la pratique.",
+        visualComposition: "Dichotomie claire montrant que l'excès de promesses documentaires est la première source de constats d'audit.",
+        practicalTakeaway: "Guide la rédaction sobre et réaliste des 7 politiques d'Harbor Analytics."
       },
       {
-        timestamp: "70:58 - 71:34",
+        categoryLabel: "Preuve d'Audit",
         slideTitle: "Two states: Implemented vs Evidenced",
         slideTitleFr: "Deux États : Implémenté vs Démontré par la Preuve",
-        description: "Deux cartes séquentielles : État 1 (Implémenté - le contrôle fonctionne techniquement) -> État 2 (Démontré par la preuve - une trace horodatée a enregistré qu'il a fonctionné).",
-        visualComposition: "Flèche de transition montrant que l'absence de l'état 2 détruit la validité de l'état 1 devant l'auditeur.",
-        synergyWithVoiceover: "Met le doigt sur la plus grande source de frustration des ingénieurs lors d'un audit."
+        description: "Distinction entre l'état 1 (Implémenté — la règle technique fonctionne) et l'état 2 (Démontré — une trace horodatée conserve la preuve de son fonctionnement).",
+        visualComposition: "Séquence en deux temps soulignant que l'état 1 seul reste invisible pour un auditeur.",
+        practicalTakeaway: "Explique pourquoi Harbor trace chaque revue d'accès dans un ticket Jira horodaté."
       },
       {
-        timestamp: "74:29 - 74:55",
+        categoryLabel: "Limites de l'Audit",
         slideTitle: "The three mechanisms: Scope, Sampling, Criteria",
         slideTitleFr: "Les Trois Mécanismes : Périmètre, Échantillonnage, Critères",
-        description: "Démonstration des 3 leviers expliquant pourquoi une entreprise certifiée peut être piratée le lendemain : Périmètre (l'attaque a eu lieu hors périmètre audité), Échantillonnage (l'échantillon testé n'a pas vu la faille), Critères (le critère était formellement respecté mais insuffisant).",
-        visualComposition: "Trois volets explicatifs découpant la réalité des garanties d'audit.",
-        synergyWithVoiceover: "Répond définitivement à la grande énigme posée au module 2."
+        description: "Les 3 raisons pour lesquelles une entreprise certifiée peut rester vulnérable : Périmètre restreint, Échantillonnage statistique partiel, et Critères formels minimaux.",
+        visualComposition: "Trois volets explicatifs démystifiant les garanties réelles d'un rapport d'audit.",
+        practicalTakeaway: "Rappelle que l'audit SOC 2 d'Harbor ne dispense pas d'une vigilance technique continue."
       }
     ],
     harborContext: "Pour Harbor, l'évaluation des écarts montre que le contrôle le plus urgent à implémenter est le MFA obligatoire sur AWS et la revue trimestrielle des accès avec tickets Jira, condition préalable pour lancer le compte à rebours des 3 mois d'observation.",
@@ -615,7 +631,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 8,
-    timecode: "77:27 - 87:26",
+    stepCode: "Étape 08",
+    estimatedReading: "8 min",
+    harborMissionPhase: "Encadrer AWS & les sous-traitants d'Harbor",
     titleFr: "Module 8 : La Gestion des Risques Tiers & Fournisseurs (TPRM)",
     titleEn: "Third-Party Risk",
     block: "Le Travail Pratique",
@@ -664,28 +682,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "80:15 - 80:35",
+        categoryLabel: "Négociation Achats",
         slideTitle: "The Timing of Leverage",
         slideTitleFr: "Le Moment Stratégique du Pouvoir de Négociation",
-        description: "Ligne temporelle mettant en évidence le point de rupture : avant la signature (zone verte de levier où les exigences sont des conditions du contrat), après la signature (point rouge où les demandes ne sont plus que des souhaits que le fournisseur peut refuser).",
-        visualComposition: "Frise linéaire contrastée avec mise en garde sur le processus d'achat.",
-        synergyWithVoiceover: "Guide concret pour intégrer le GRC dans le cycle d'achat de l'entreprise."
+        description: "Rupture critique du cycle d'achat : avant signature (exigences de sécurité opposables), après signature (perte totale de levier face au fournisseur).",
+        visualComposition: "Frise linéaire contrastée situant l'intervention obligatoire du GRC avant le paraphe contractuel.",
+        practicalTakeaway: "Intègre le contrôle GRC dans les achats SaaS d'Harbor avant tout nouvel engagement."
       },
       {
-        timestamp: "83:30 - 84:00",
+        categoryLabel: "Revue de Rapport SOC 2",
         slideTitle: "Reading an audit report: Four checks",
         slideTitleFr: "Lire un Rapport d'Audit : Les Quatre Réflexes",
-        description: "Les 4 réflexes pour auditer le rapport SOC 2 d'un fournisseur : 1) Vérifier le Périmètre (couvre-t-il bien le service acheté ?), 2) Vérifier la Période (le rapport est-il récent ou obsolète ?), 3) Lire les Exceptions (les failles trouvées par l'auditeur), 4) Vérifier les Sous-traitants ultérieurs (ce qui a été exclu).",
-        visualComposition: "Checklist en 4 étapes numérotées avec encadré jaune sur la section des exceptions.",
-        synergyWithVoiceover: "Enseigne la compétence exacte recherchée par les recruteurs en TPRM."
+        description: "Les 4 réflexes pour analyser le SOC 2 d'un fournisseur : 1) Périmètre couvert, 2) Période d'audit récente, 3) Exceptions relevées par l'auditeur, 4) Sous-traitants exclus (Carve-outs).",
+        visualComposition: "Checklist structurée en 4 points mettant l'accent sur la section critique des exceptions.",
+        practicalTakeaway: "Méthode exacte pour évaluer les fournisseurs Tier 1 hébergeant des données d'Harbor."
       },
       {
-        timestamp: "86:15 - 86:40",
+        categoryLabel: "Éthique & Questionnaires",
         slideTitle: "Accuracy Discipline on Questionnaires",
         slideTitleFr: "Rigueur et Vérité sur les Questionnaires de Sécurité",
-        description: "Chaîne causale d'avertissement : Répondre 'Oui' à un contrôle non implémenté pour signer un contrat -> Fausse déclaration documentée -> Intégration contractuelle opposable -> Poursuites pénales et civiles en cas de brèche.",
-        visualComposition: "Schéma d'escalade du risque juridique lié au mensonge commercial.",
-        synergyWithVoiceover: "Rappelle l'éthique professionnelle indispensable de l'analyste GRC."
+        description: "Chaîne de risque juridique : Répondre 'Oui' à un contrôle absent pour signer vite -> Fausse déclaration écrite -> Clause contractuelle opposable -> Responsabilité juridique en cas d'incident.",
+        visualComposition: "Chaîne causale alertant sur l'impact légal des questionnaires commerciaux.",
+        practicalTakeaway: "Évite à l'équipe commerciale d'Harbor de promettre au prospect des mesures non déployées."
       }
     ],
     harborContext: "Les fournisseurs critiques d'Harbor sont AWS et son sous-traitant d'analyse de données médicales. En revanche, les outils de design (Figma) ou de prise de rendez-vous sont en Tier 3 (vérification légère sans audit lourd).",
@@ -696,7 +714,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 9,
-    timecode: "87:27 - 91:34",
+    stepCode: "Étape 09",
+    estimatedReading: "6 min",
+    harborMissionPhase: "Choisir l'outillage sobre d'Harbor (80 pers.)",
     titleFr: "Module 9 : Les Outils Logiciels du GRC & La Primauté du Jugement Humain",
     titleEn: "The Tools",
     block: "Le Travail Pratique",
@@ -744,20 +764,20 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "88:30 - 89:00",
+        categoryLabel: "Limites de l'Outillage",
         slideTitle: "Automation vs What no platform does for you",
         slideTitleFr: "L'Automatisation vs Ce Qu'Aucun Logiciel ne Fera pour Vous",
-        description: "Mise en miroir : à gauche, les contrôles automatiques vérifiables par API. À droite, 3 piliers qui restent 100% manuels : Jugement (l'analyse de risque), Rédaction (les politiques sur mesure), Humain (les comportements et arbitrages).",
-        visualComposition: "Tableau comparatif avec icônes d'alerte rouge sur le facteur humain.",
-        synergyWithVoiceover: "Rassure sur la pérennité du travail de l'analyste face au battage publicitaire des éditeurs de logiciels."
+        description: "Mise en perspective entre les réglages vérifiables automatiquement par API et les 3 piliers humains irremplaçables : Jugement métier, Rédaction sur mesure, Facteur humain.",
+        visualComposition: "Tableau comparatif distinguant collecte technique et discernement de gouvernance.",
+        practicalTakeaway: "Explique pourquoi Harbor n'a pas besoin d'acheter une suite logicielle lourde dès le premier trimestre."
       },
       {
-        timestamp: "90:25 - 90:55",
+        categoryLabel: "Boîte à Outils",
         slideTitle: "The Actual Toolkit",
         slideTitleFr: "La Boîte à Outils Réelle du Quotidien",
-        description: "Présentation visuelle des 4 outils du quotidien : Tableurs (registre, mapping), Traitement de texte (politiques), Système de tickets (remédiation Jira où vivent les développeurs), Consoles Cloud et Gestion des Identités.",
-        visualComposition: "Quatre quadrants illustrant l'environnement de travail réel.",
-        synergyWithVoiceover: "Démystifie les exigences logicielles excessives des fiches de poste."
+        description: "Les 4 outils quotidiens de l'analyste : Tableurs (registre des risques, mapping), Traitement de texte (politiques), Ticketing (Jira pour les ingénieurs), Consoles Cloud & IAM.",
+        visualComposition: "Quatre blocs fonctionnels reflétant l'environnement opérationnel réel d'une PME SaaS.",
+        practicalTakeaway: "Démystifie les prérequis techniques et recentre sur le flux Jira déjà utilisé par les 12 devs d'Harbor."
       }
     ],
     harborContext: "Pour 80 personnes chez Harbor, un tableur bien structuré suffit amplement pour le premier cycle SOC 2. L'argent est plus utilement investi dans l'implémentation de contrôles techniques que dans une licence logicielle coûteuse.",
@@ -768,7 +788,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 10,
-    timecode: "91:35 - 99:38",
+    stepCode: "Étape 10",
+    estimatedReading: "7 min",
+    harborMissionPhase: "Préparer son profil de premier analyste",
     titleFr: "Module 10 : Les Certifications Professionnelles & L'Ordre Logique",
     titleEn: "Certifications",
     block: "La Profession",
@@ -816,28 +838,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "92:45 - 93:15",
+        categoryLabel: "Rôle des Certifications",
         slideTitle: "Three separate mechanisms",
         slideTitleFr: "Trois Mécanismes Distincts d'une Certification",
-        description: "Décomposition des 3 rôles d'une certification : Filtre par mots-clés (filtre logiciel ATS des RH), Signal de motivation (prouve l'engagement d'une reconversion), Apprentissage réel (connaissances acquises).",
-        visualComposition: "Trois volets explicatifs hiérarchisant l'utilité réelle des diplômes.",
-        synergyWithVoiceover: "Évite aux candidats de tomber dans la collectionnite stérile de badges."
+        description: "Décomposition des 3 effets d'une certification : Filtre par mots-clés (ATS RH), Signal de motivation en reconversion, et Acquisition de vocabulaire structuré.",
+        visualComposition: "Trois volets explicatifs hiérarchisant l'utilité réelle des certifications à l'embauche.",
+        practicalTakeaway: "Évite de collectionner les examens au détriment de cas pratiques concrets comme celui d'Harbor."
       },
       {
-        timestamp: "96:25 - 97:00",
+        categoryLabel: "Piège du CISSP",
         slideTitle: "And then the CISSP",
         slideTitleFr: "Et Qu'en Est-il du CISSP ?",
-        description: "Graphique explicatif montrant l'obligation des 5 ans d'expérience pour valider le CISSP et l'impasse stratégique que cela représente pour un débutant.",
-        visualComposition: "Badge CISSP barré temporairement avec mention « Objectif de milieu de carrière, pas point de départ ».",
-        synergyWithVoiceover: "Prévient une perte de temps et d'argent très courante chez les candidats."
+        description: "Rappel de l'exigence des 5 ans d'expérience validée pour obtenir le titre CISSP et de l'inefficacité de le viser en début de parcours.",
+        visualComposition: "Positionnement chronologique : « Objectif de milieu de carrière, pas point de départ ».",
+        practicalTakeaway: "Oriente plutôt vers Security+ et la maîtrise des textes sources NIST / SOC 2."
       },
       {
-        timestamp: "98:58 - 99:35",
+        categoryLabel: "Plan de Carrière",
         slideTitle: "A Realistic Sequence",
         slideTitleFr: "La Trajectoire Chronologique Réaliste",
-        description: "Feuille de route chronologique en 5 paliers : 1) Security+ d'abord, 2) Lire les textes sources des normes, 3) Postuler avant de se sentir prêt, 4) Certifications spécialisées une fois en poste (CISA/CRISC), 5) CISSP plus tard.",
-        visualComposition: "Escalier séquentiel élégant balisant le plan de carrière.",
-        synergyWithVoiceover: "Offre un plan d'action immédiat et pragmatique."
+        description: "Feuille de route en 5 étapes : 1) Security+ d'abord, 2) Lecture des textes sources (NIST, AICPA), 3) Candidatures actives, 4) CISA/CRISC une fois en poste, 5) CISSP à moyen terme.",
+        visualComposition: "Progression en 5 paliers séquentiels balisant l'évolution professionnelle.",
+        practicalTakeaway: "Donne une feuille de route réaliste pour décrocher un premier poste type Harbor Analytics."
       }
     ],
     harborContext: "Pour postuler sur le poste de premier analyste GRC chez Harbor, avoir Security+ et être capable de décortiquer le NIST CSF et SOC 2 en entretien est largement suffisant.",
@@ -848,7 +870,9 @@ export const MODULES_DATA: ModuleData[] = [
   },
   {
     id: 11,
-    timecode: "99:39 - 110:20",
+    stepCode: "Étape 11",
+    estimatedReading: "8 min",
+    harborMissionPhase: "Résolution finale Jours 1–90 & Entretiens",
     titleFr: "Module 11 : La Recherche d'Emploi, Entretiens & Résolution Harbor Analytics",
     titleEn: "The Job Search & Resolution",
     block: "La Profession",
@@ -897,28 +921,28 @@ export const MODULES_DATA: ModuleData[] = [
     ],
     visualHighlights: [
       {
-        timestamp: "100:15 - 100:45",
+        categoryLabel: "Marché de l'Emploi",
         slideTitle: "The same job, advertised under ten different names",
         slideTitleFr: "Le Même Métier, Publié sous Dix Intitulés Différents",
-        description: "Nuage d'étiquettes flottantes montrant la multiplicité des titres de postes pour le même travail quotidien (Analyste GRC, Conformité IT, Spécialiste Sécurité, Auditeur SI...).",
-        visualComposition: "Disposition en mosaïque montrant la dispersion des termes sur les job boards.",
-        synergyWithVoiceover: "Donne la clé pour démultiplier ses résultats de recherche d'emploi."
+        description: "Panorama des intitulés équivalents sur les offres d'emploi (Analyste GRC, Conformité IT, Spécialiste Sécurité de l'Information, Auditeur SI, Risk Analyst).",
+        visualComposition: "Mosaïque d'intitulés démontrant l'importance de filtrer par mots-clés techniques (SOC 2, NIST, TPRM).",
+        practicalTakeaway: "Débloque les recherches d'emploi en ciblant le contenu réel des missions."
       },
       {
-        timestamp: "102:30 - 103:00",
+        categoryLabel: "Reconversion",
         slideTitle: "Six translations from adjacent experience",
         slideTitleFr: "Six Traductions d'Expériences Professionnelles Connexes",
-        description: "Tableau de conversion en 6 lignes : ce que vous faisiez auparavant (à gauche) vs le nom que ce métier lui donne (à droite) : ex. 'Documenter un processus métier' -> 'Élaboration de procédures de sécurité'.",
-        visualComposition: "Tableau de traduction bicolore très valorisant pour les candidats en reconversion.",
-        synergyWithVoiceover: "Offre les formulations exactes à insérer sur son profil LinkedIn et son CV."
+        description: "Table de correspondance en 6 lignes traduisant les métiers connexes (qualité, juridique, gestion de projet, achats) en vocabulaire GRC (rédaction de procédures, support d'audit, TPRM).",
+        visualComposition: "Tableau de transposition directe entre expérience passée et compétences GRC.",
+        practicalTakeaway: "Fournit les formulations exactes pour valoriser son parcours en entretien."
       },
       {
-        timestamp: "108:40 - 109:45",
+        categoryLabel: "Résolution Harbor",
         slideTitle: "How that sequence actually runs (Harbor Resolution)",
         slideTitleFr: "L'Enchaînement Opérationnel Réel (Résolution Harbor)",
-        description: "Frise finale en 6 étapes chronologiques résolvant le cas Harbor Analytics : 1) Inventaire d'abord, 2) Périmètre restreint, 3) Évaluation des risques, 4) Dérogations documentées, 5) 7 Politiques rédigées, 6) Début de l'horloge d'observation SOC 2.",
-        visualComposition: "Schéma d'aboutissement complet bouclant avec la situation de blocage initiale de la minute 00:15.",
-        synergyWithVoiceover: "Démontre comment la maîtrise de la méthode résout les blocages business et transforme l'analyste GRC en partenaire de croissance."
+        description: "Séquence finale en 6 étapes bouclant le cas Harbor Analytics : 1) Inventaire Data-First, 2) Périmètre restreint, 3) Évaluation des risques, 4) Dérogations documentées, 5) 7 Politiques réalistes, 6) Lancement de l'horloge d'observation SOC 2 Type II.",
+        visualComposition: "Frise de résolution complète reliant le blocage commercial de départ à la signature du contrat.",
+        practicalTakeaway: "Démontre comment la méthode GRC transforme une contrainte d'audit en levier de croissance pour Harbor."
       }
     ],
     harborContext: "L'analyste GRC sauve le deal d'Harbor Analytics en apportant aux commerciaux un calendrier honnête et défendable pour le prospect, tout en mettant l'entreprise en conformité HIPAA.",
@@ -934,7 +958,7 @@ export const CORE_QUOTES = [
     quote: "Il n'y a pas de programmation en GRC. C'est le pan de la cybersécurité où la clarté rédactionnelle et la rigueur d'exécution comptent bien plus qu'un bagage technique préalable.",
     quoteFr: "Il n'y a pas de programmation en GRC. C'est le pan de la cybersécurité où la clarté rédactionnelle et la rigueur d'exécution comptent bien plus qu'un bagage technique préalable.",
     quoteEn: "There is no coding in GRC. This is the part of security where clear writing and reliable follow-through matter more than a technical background.",
-    author: "Formateur de la Masterclass",
+    author: "Principe fondamental GRC",
     context: "Orientation initiale et élimination de la barrière technique",
     module: 1
   },
@@ -942,7 +966,7 @@ export const CORE_QUOTES = [
     quote: "Vous ne décidez PAS des risques. L'analyste en risques produit l'évaluation objective et présente les options ; la personne qui dirige la fonction métier décide d'accepter le risque ou d'investir des fonds.",
     quoteFr: "Vous ne décidez PAS des risques. L'analyste en risques produit l'évaluation objective et présente les options ; la personne qui dirige la fonction métier décide d'accepter le risque ou d'investir des fonds.",
     quoteEn: "You do NOT decide the risks. A risk analyst produces the assessment and presents the options. The person who owns the business function decides whether to accept or spend money to reduce it.",
-    author: "Formateur de la Masterclass",
+    author: "Principe de gouvernance GRC",
     context: "Postulat fondamental sur l'autorité et le rôle du GRC",
     module: 2
   },
@@ -950,7 +974,7 @@ export const CORE_QUOTES = [
     quote: "Une mesure de sécurité qui fonctionne mais ne produit aucune trace horodatée de son fonctionnement est, du point de vue d'un auditeur de conformité, une mesure qui n'existe tout simplement pas.",
     quoteFr: "Une mesure de sécurité qui fonctionne mais ne produit aucune trace horodatée de son fonctionnement est, du point de vue d'un auditeur de conformité, une mesure qui n'existe tout simplement pas.",
     quoteEn: "A control that works but produces no record of working is, from a compliance standpoint, a control that does not exist.",
-    author: "Formateur de la Masterclass",
+    author: "Principe d'audit GRC",
     context: "La primauté absolue de la preuve auditable (Evidence)",
     module: 2
   },
@@ -958,7 +982,7 @@ export const CORE_QUOTES = [
     quote: "Presque tous les référentiels de sécurité exigent les mêmes fondations. Se conformer à un second référentiel relève essentiellement d'un exercice de traduction et de mise en correspondance des contrôles.",
     quoteFr: "Presque tous les référentiels de sécurité exigent les mêmes fondations. Se conformer à un second référentiel relève essentiellement d'un exercice de traduction et de mise en correspondance des contrôles.",
     quoteEn: "Nearly every framework requires the same things. Adding a second framework is mostly a translation exercise.",
-    author: "Formateur de la Masterclass",
+    author: "Principe de conformité GRC",
     context: "La cartographie unifiée des normes (SOC 2, ISO, HIPAA)",
     module: 3
   },
@@ -966,7 +990,7 @@ export const CORE_QUOTES = [
     quote: "Tout programme de sécurité commence exactement au même endroit — et ce n'est pas par un référentiel normatif. C'est par un inventaire.",
     quoteFr: "Tout programme de sécurité commence exactement au même endroit — et ce n'est pas par un référentiel normatif. C'est par un inventaire.",
     quoteEn: "Every security program starts in the same place — and it is not a framework. It is an inventory.",
-    author: "Formateur de la Masterclass",
+    author: "Principe d'exécution GRC",
     context: "La hiérarchie des priorités d'action",
     module: 4
   },
@@ -974,7 +998,7 @@ export const CORE_QUOTES = [
     quote: "Un risque est un scénario articulé, pas un simple mot. La syntaxe canonique en 4 composantes : Une menace menace un actif de valeur, en exploitant une vulnérabilité, provoquant une conséquence chiffrée.",
     quoteFr: "Un risque est un scénario articulé, pas un simple mot. La syntaxe canonique en 4 composantes : Une menace menace un actif de valeur, en exploitant une vulnérabilité, provoquant une conséquence chiffrée.",
     quoteEn: "A risk is a scenario, not a thing. Four slots, one sentence: Something threatens something valuable, by exploiting a weakness, resulting in a consequence.",
-    author: "Formateur de la Masterclass",
+    author: "Principe d'analyse des risques",
     context: "La rigueur grammaticale et logique du registre des risques",
     module: 5
   },
@@ -982,7 +1006,7 @@ export const CORE_QUOTES = [
     quote: "Une politique de sécurité dépourvue de processus formel de dérogation est une politique qui sera violée clandestinement.",
     quoteFr: "Une politique de sécurité dépourvue de processus formel de dérogation est une politique qui sera violée clandestinement.",
     quoteEn: "A policy without an exception process is a policy that gets violated silently.",
-    author: "Formateur de la Masterclass",
+    author: "Principe de politique sécurité",
     context: "La réalité opérationnelle des politiques d'entreprise",
     module: 6
   },
@@ -990,7 +1014,7 @@ export const CORE_QUOTES = [
     quote: "Une organisation peut-elle réussir un audit tout en restant vulnérable ? Absolument. Par le jeu du périmètre restreint, de l'échantillonnage et de la nature formelle des critères.",
     quoteFr: "Une organisation peut-elle réussir un audit tout en restant vulnérable ? Absolument. Par le jeu du périmètre restreint, de l'échantillonnage et de la nature formelle des critères.",
     quoteEn: "Can an organization pass an audit and still be insecure? Yes. Through scope, sampling, and criteria.",
-    author: "Formateur de la Masterclass",
+    author: "Principe de réalisme d'audit",
     context: "Démystification de la conformité vs la sécurité absolue",
     module: 7
   },
@@ -998,7 +1022,7 @@ export const CORE_QUOTES = [
     quote: "On peut sous-traiter une activité technique. On ne peut jamais sous-traiter l'obligation légale de rendre compte (la responsabilité finale).",
     quoteFr: "On peut sous-traiter une activité technique. On ne peut jamais sous-traiter l'obligation légale de rendre compte (la responsabilité finale).",
     quoteEn: "You can outsource an activity. You cannot outsource the accountability.",
-    author: "Formateur de la Masterclass",
+    author: "Principe du risque tiers (TPRM)",
     context: "Le principe directeur du risque tiers (TPRM)",
     module: 8
   },
@@ -1006,7 +1030,7 @@ export const CORE_QUOTES = [
     quote: "L'outillage prend en charge les tâches répétitives. Le jugement et le discernement, eux, restent entièrement humains.",
     quoteFr: "L'outillage prend en charge les tâches répétitives. Le jugement et le discernement, eux, restent entièrement humains.",
     quoteEn: "Tooling handles the repetitive part. The judgment stays where it was.",
-    author: "Formateur de la Masterclass",
+    author: "Principe d'outillage GRC",
     context: "Ce que les outils d'automatisation (Vanta/Drata) ne feront jamais",
     module: 9
   },
@@ -1014,7 +1038,7 @@ export const CORE_QUOTES = [
     quote: "Voilà ce que produit réellement ce métier : non pas une sécurité absolue, mais la capacité de savoir ce que l'on possède, de décider lucidement de ce que l'on accepte, et de le démontrer avec intégrité.",
     quoteFr: "Voilà ce que produit réellement ce métier : non pas une sécurité absolue, mais la capacité de savoir ce que l'on possède, de décider lucidement de ce que l'on accepte, et de le démontrer avec intégrité.",
     quoteEn: "That is what this job produces: not security, but the ability to know, decide, and demonstrate.",
-    author: "Formateur de la Masterclass",
+    author: "Mission de l'analyste GRC",
     context: "Conclusion générale sur la mission ultime de l'analyste GRC",
     module: 11
   }

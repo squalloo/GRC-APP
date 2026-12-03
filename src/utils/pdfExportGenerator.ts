@@ -46,7 +46,7 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(130, 140, 160);
-    doc.text('MASTERCLASS GRC : DE ZÉRO À ANALYSTE GRC (1H50) — GUIDE INTÉGRAL', margin, 9);
+    doc.text('PARCOURS GRC HARBOR ANALYTICS : DE ZÉRO À ANALYSTE GRC', margin, 9);
     doc.text('USAGE : ÉTUDE & RÉFÉRENCE HORS-LIGNE', pageWidth - margin, 9, { align: 'right' });
 
     // Footer line
@@ -75,8 +75,8 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
 
   doc.setFontSize(8.5);
   doc.setTextColor(148, 163, 184);
-  doc.text("Masterclass de 1h50 · 11 Modules décryptés · Cas d'étude Harbor Analytics", margin, 52);
-  doc.text("Conformité UE (RGPD, NIS 2, DORA, AI ACT, EU MDR) & Standards US (SOC 2, NIST CSF, HIPAA BAA)", margin, 58);
+  doc.text("11 Modules progressifs · 4 Phases opérationnelles · Cas fil rouge Harbor Analytics", margin, 52);
+  doc.text("Conformité UE (RGPD, NIS 2, DORA, AI ACT, EU MDR, CRA) & Standards US (SOC 2, NIST CSF, HIPAA BAA)", margin, 58);
 
   // Badge
   doc.setFillColor(30, 41, 59);
@@ -102,7 +102,7 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
   doc.setFontSize(8);
   doc.setTextColor(71, 85, 105);
   doc.text(`• Titre : ${COURSE_METADATA.title}`, margin + 6, currentY + 16);
-  doc.text(`• Format & Durée : Vidéo de formation continue de ${COURSE_METADATA.duration}`, margin + 6, currentY + 22);
+  doc.text(`• Structure : ${COURSE_METADATA.duration}`, margin + 6, currentY + 22);
   doc.text(`• Démarche : ${COURSE_METADATA.instructorStyle}`, margin + 6, currentY + 28);
   doc.text(`• Cas fil rouge : ${COURSE_METADATA.caseStudy.name} (${COURSE_METADATA.caseStudy.type})`, margin + 6, currentY + 34);
   doc.text(`• Infrastructure & Taille : ${COURSE_METADATA.caseStudy.size}, ${COURSE_METADATA.caseStudy.infrastructure}`, margin + 6, currentY + 40);
@@ -118,10 +118,10 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
   currentY += 8;
 
   const tocItems = [
-    { num: "1", title: "Le Pitch Oral & Plan Logique des 11 Modules (Citations bilingues)" },
-    { num: "2", title: "Scénographie Visuelle & Décryptage des Diapositives (VF & VO)" },
+    { num: "1", title: "Programme Guidé : Les 11 Modules & Principes GRC (Citations bilingues)" },
+    { num: "2", title: "Modèles, Grilles & Schémas Opérationnels GRC (VF & VO)" },
     { num: "3", title: "Cas Pratique Harbor Analytics & Matrice 5x5 des Risques" },
-    { num: "4", title: "Textes Juridiques Européens (RGPD, NIS 2, DORA, AI ACT, EU MDR)" },
+    { num: "4", title: "Textes Juridiques Européens (RGPD, NIS 2, DORA, AI ACT, EU MDR, CRA)" },
     { num: "5", title: "Lexique Bilingue GRC (Anglais ⇄ Français) & Référentiel des Normes" }
   ];
 
@@ -143,20 +143,20 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
   drawPageDecorations();
   currentY = margin + 5;
 
-  // --- SECTION 1: LE PITCH ORAL ---
+  // --- SECTION 1: PROGRAMME GUIDÉ (11 MODULES) ---
   if (options.includeSummary) {
-    options.onProgress?.(25, 'Génération du pitch oral et des 11 modules...');
+    options.onProgress?.(25, 'Génération du programme guidé et des 11 modules...');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
     doc.setTextColor(79, 70, 229);
-    doc.text("1. Le Pitch Oral & L'Argumentaire des 11 Modules", margin, currentY);
+    doc.text("1. Programme Guidé : Les 11 Modules & Principes GRC", margin, currentY);
     currentY += 8;
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(71, 85, 105);
-    doc.text("Transcription logique de la narration, formulations d'autorité et punchlines du formateur.", margin, currentY);
+    doc.text("Exposé structuré des mécanismes d'audit, arguments clés et application au cas fil rouge Harbor Analytics.", margin, currentY);
     currentY += 8;
 
     MODULES_DATA.forEach((mod) => {
@@ -167,14 +167,14 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
       doc.setTextColor(15, 23, 42);
-      doc.text(`${mod.titleFr} (${mod.timecode})`, margin + 3, currentY + 5);
+      doc.text(`${mod.titleFr} (${mod.stepCode} · ${mod.harborMissionPhase})`, margin + 3, currentY + 5);
       currentY += 10;
 
-      // Pitch oral
+      // Synthèse du module
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
       doc.setTextColor(79, 70, 229);
-      doc.text("Le Pitch Oral :", margin, currentY);
+      doc.text("Synthèse & Fil Rouge :", margin, currentY);
       currentY += 4.5;
 
       doc.setFont('helvetica', 'normal');
@@ -210,7 +210,7 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7.5);
         doc.setTextColor(180, 83, 9);
-        doc.text("Citations marquantes (Traduction française & VO) :", margin + 3, currentY + 2);
+        doc.text("Principes & Citations clés (Traduction française & VO) :", margin + 3, currentY + 2);
         currentY += 5;
 
         mod.keyQuotesBilingual.forEach((bq) => {
@@ -239,72 +239,75 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
     currentY = margin + 5;
   }
 
-  // --- SECTION 2: VISUAL SLIDES ANNOTÉES ---
+  // --- SECTION 2: MODÈLES & SCHÉMAS OPÉRATIONNELS ---
   if (options.includeSlides) {
-    options.onProgress?.(50, 'Mise en page des diapositives annotées...');
+    options.onProgress?.(50, 'Mise en page des modèles et schémas GRC...');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
     doc.setTextColor(79, 70, 229);
-    doc.text("2. Scénographie Visuelle & Slides Annotées", margin, currentY);
+    doc.text("2. Modèles, Grilles & Schémas Opérationnels GRC", margin, currentY);
     currentY += 8;
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(71, 85, 105);
-    doc.text("Chaque module s'appuie sur une diapositive projetée alliant schémas conceptuels, typographie et alertes opérationnelles.", margin, currentY);
+    doc.text("Grilles de gouvernance, schémas de contrôle et application directe aux défis d'Harbor Analytics.", margin, currentY);
     currentY += 8;
 
     MODULES_DATA.forEach((mod) => {
       mod.visualHighlights.forEach((hl) => {
-        checkPageBreak(45);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        const splitDesc = doc.splitTextToSize(hl.description, contentWidth - 8);
+        const splitPractical = doc.splitTextToSize(hl.practicalTakeaway, contentWidth - 8);
+        const cardHeight = 26 + splitDesc.length * 3.3 + splitPractical.length * 3.3;
 
-        // Slide representation box
+        checkPageBreak(cardHeight + 6);
+
+        // Schema representation box
         doc.setFillColor(255, 255, 255);
         doc.setDrawColor(203, 213, 225);
         doc.setLineWidth(0.4);
-        doc.roundedRect(margin, currentY, contentWidth, 38, 2, 2, 'D');
+        doc.roundedRect(margin, currentY, contentWidth, cardHeight, 2, 2, 'D');
 
-        // Slide Header bar
+        // Header bar
         doc.setFillColor(30, 41, 59);
         doc.rect(margin + 0.2, currentY + 0.2, contentWidth - 0.4, 7, 'F');
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(255, 255, 255);
-        doc.text(`[Module ${mod.id} · ${hl.timestamp}] ${hl.slideTitleFr || hl.slideTitle}`, margin + 3, currentY + 5);
+        doc.text(`[Module ${mod.id} · ${hl.categoryLabel}] ${hl.slideTitleFr || hl.slideTitle}`, margin + 3, currentY + 5);
 
-        // Visual description
         let elemY = currentY + 11;
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Titre VO : "${hl.slideTitle}"`, margin + 4, elemY);
+        doc.text(`Référence EN : "${hl.slideTitle}"`, margin + 4, elemY);
         elemY += 4.5;
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7.5);
         doc.setTextColor(79, 70, 229);
-        doc.text("Description visuelle :", margin + 4, elemY);
+        doc.text("Structure du schéma :", margin + 4, elemY);
         elemY += 4;
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
         doc.setTextColor(51, 65, 85);
-        const splitDesc = doc.splitTextToSize(hl.description, contentWidth - 8);
         doc.text(splitDesc, margin + 4, elemY);
-        elemY += splitDesc.length * 3.3 + 2;
+        elemY += splitDesc.length * 3.3 + 2.5;
 
-        // Synergy with voiceover
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7);
         doc.setTextColor(16, 185, 129);
-        doc.text("Synergie avec la voix :", margin + 4, elemY);
+        doc.text("Application chez Harbor :", margin + 4, elemY);
+        elemY += 3.8;
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(71, 85, 105);
-        const splitSyn = doc.splitTextToSize(hl.synergyWithVoiceover, contentWidth - 36);
-        doc.text(splitSyn, margin + 34, elemY);
+        doc.text(splitPractical, margin + 4, elemY);
 
-        currentY += 42;
+        currentY += cardHeight + 4;
       });
     });
 
@@ -576,5 +579,5 @@ export async function generateGrcMasterclassPdf(options: PdfExportOptions): Prom
   options.onProgress?.(100, 'Téléchargement du fichier PDF...');
 
   // Save PDF file to client
-  doc.save('Masterclass-GRC-De-Zero-a-Analyste-GRC-Dossier-Complet.pdf');
+  doc.save('Parcours-GRC-Harbor-Analytics-Dossier-Complet.pdf');
 }

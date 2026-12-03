@@ -194,7 +194,7 @@ export const FrameworksComparison: React.FC<FrameworksComparisonProps> = ({ onOp
                 </div>
 
                 <div className="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-100 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 space-y-1 mt-auto">
-                  <strong className="text-indigo-950 dark:text-indigo-300 block font-semibold">La Nuance Clé enseignée dans le cours :</strong>
+                  <strong className="text-indigo-950 dark:text-indigo-300 block font-semibold">Nuance clé en pratique :</strong>
                   <p className="leading-relaxed">{fw.keyNuance}</p>
                 </div>
               </div>
