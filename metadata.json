@@ -1,0 +1,8 @@
+{
+  "name": "Remix GRC Masterclass: De Zéro à Analyste GRC - Compte-Rendu \u0026 Guide Interactif",
+  "description": "Synthèse ultra-détaillée, analyse textuelle et décryptage visuel de la masterclass de 1h50 \u0027From Zero to GRC Analyst\u0027. Comprend le pitch logique, les slides annotées, matrices de risque et cas pratique Harbor Analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
